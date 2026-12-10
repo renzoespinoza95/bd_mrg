@@ -13,13 +13,21 @@
            :data-id="img.pag_item_img_id">
         <div class="orden-circle" v-text="index + 1"></div>
         <img :src="img.url_img">
-        <br>
-        <button class="btn btn-warning btn-mini" @click="eliminarImagen(img)">
-          <i class="fa fa-trash"></i>
-        </button>
-        <button class="btn btn-default btn-mini" @click="copiarImagen(img)">
-          <i class="fa fa-copy"></i>
-        </button>
+        <div v-if="img.descripcion"
+             style="font-size:11px; color:#ffffff; margin:4px 0; line-height:1.2; word-wrap:break-word;"
+             v-text="img.descripcion">
+        </div>
+        <div style="margin-top:4px;">
+          <button class="btn btn-warning btn-mini" @click="eliminarImagen(img)" title="Eliminar">
+            <i class="fa fa-trash"></i>
+          </button>
+          <button class="btn btn-default btn-mini" @click="copiarImagen(img)" title="Copiar URL">
+            <i class="fa fa-copy"></i>
+          </button>
+          <button class="btn btn-info btn-mini" @click="editarDescripcionImagen(img)" title="Editar descripción">
+            <i class="fa fa-pencil"></i>
+          </button>
+        </div>
       </div>
     </div>
   </div>

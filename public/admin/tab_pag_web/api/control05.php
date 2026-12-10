@@ -57,6 +57,27 @@ Flight::route('POST /xoxo/reg_img/eliminar', function(){
     Flight::json(['status'=>'ok']);
 });
 
+// 21b. Editar Descripción de Imagen
+Flight::route('POST /xoxo/reg_img/editar_descripcion', function(){
+    include DEFINITION;
+    autentificar_administrador();
+
+    $d = Flight::request()->data->getData();
+    $id = $d['id'] ?? null;
+    $descripcion = isset($d['descripcion']) ? trim($d['descripcion']) : '';
+
+    if (!$id) {
+        Flight::json(['status'=>'error','msg'=>'ID requerido']);
+        return;
+    }
+
+    DB::update('reg_pag_item_img', [
+        'descripcion' => $descripcion
+    ], "pag_item_img_id=%i", $id);
+
+    Flight::json(['status'=>'ok']);
+});
+
 // 22. Listar Videos
 Flight::route('GET /xoxo/reg_vid/listar', function(){
     $id = $_GET['id'];

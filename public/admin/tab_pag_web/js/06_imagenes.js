@@ -112,6 +112,23 @@ const imagenMethods = {
       .catch(() => apprise('No se pudo copiar'));
   },
 
+  editarDescripcionImagen(img) {
+    const self = this;
+    apprise('Descripción de la imagen:', { input: img.descripcion || true }, r => {
+      if (r === false) return;
+      bloquearUI('Guardando descripción...');
+      axios.post(`${self.apphost}/xoxo/reg_img/editar_descripcion`, {
+        id: img.pag_item_img_id,
+        descripcion: r
+      })
+      .then(() => {
+        img.descripcion = r;
+      })
+      .catch(() => apprise('Error al guardar descripción'))
+      .finally(() => desbloquearUI());
+    });
+  },
+
   eliminarImagen(img) {
     const self = this;
     apprise('¿Eliminar imagen?', { confirm: true }, ok => {

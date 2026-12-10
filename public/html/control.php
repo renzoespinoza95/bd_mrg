@@ -281,10 +281,12 @@ Flight::route('GET /item/@slug', function ($slug) {
         LIMIT 1
     ", 'TXT_CONVENIO01');
 
+    $data['convenio_titulo'] = !empty($item_convenio['titulo']) ? $item_convenio['titulo'] : 'REPRESENTACION / DISTRIBUIDOR';
+
     $convenio_imagenes = [];
     if ($item_convenio) {
         $imgs_convenio = DB::query("
-            SELECT url_img, orden
+            SELECT url_img, descripcion, orden
             FROM reg_pag_item_img
             WHERE item_pag_web_id = %i
             ORDER BY orden ASC
@@ -292,16 +294,16 @@ Flight::route('GET /item/@slug', function ($slug) {
 
         foreach ($imgs_convenio as $img) {
             $convenio_imagenes[] = [
-                'titulo'  => $item_convenio['titulo'] ?? 'CONVENIO',
-                'url_img' => $img['url_img']
+                'descripcion' => $img['descripcion'] ?? '',
+                'url_img'     => $img['url_img']
             ];
         }
     }
 
     if (empty($convenio_imagenes)) {
         $convenio_imagenes[] = [
-            'titulo'  => 'CONVENIO',
-            'url_img' => 'https://barsi-img.b-cdn.net/t_mrg/ANd3ax.jpeg'
+            'descripcion' => '',
+            'url_img'     => 'https://barsi-img.b-cdn.net/t_mrg/ANd3ax.jpeg'
         ];
     }
 
