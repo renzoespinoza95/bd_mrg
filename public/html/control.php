@@ -56,12 +56,12 @@ Flight::route('GET /', function () {
                 ORDER BY i.orden ASC, i.item_pag_web_id ASC
             ", $s['subcat_pag_web_id']);
 
-            $productos = array_map(function($it) use ($apphost) {
+            $productos = array_map(function($it) use ($varhost) {
                 return [
                     'item_pag_web_id' => $it['item_pag_web_id'],
                     'titulo' => $it['titulo'],
                     'img' => $it['img'] ?: 'https://barsi-img.b-cdn.net/t_mrg/ANd3ax.jpeg',
-                    'url' => $apphost . '/item/' . $it['item_pag_web_id'] . '-' . $it['url_amigable']
+                    'url' => $varhost . '/item/' . $it['item_pag_web_id'] . '-' . $it['url_amigable']
                 ];
             }, $items_raw);
 
@@ -105,7 +105,7 @@ Flight::route('GET /', function () {
         'meta_description' => $meta_description,
         'meta_keywords' => $meta_keywords,
         'titulo_pag_web' => $titulo_pag_web,
-        'url_inicio' => $apphost,
+        'url_inicio' => $varhost,
         'visitas' => $mis_visitas,
         'categorias' => $categorias,
         'sliders' => $sliders,
@@ -116,12 +116,12 @@ Flight::route('GET /', function () {
     $data['celular'] = $celular;
     $data['url_whatsapp'] = $url_whatsapp;
 
-    $data['nav_left'] = array_map(function($r) use ($apphost){
-        return ['titulo' => $r['titulo'], 'url' => $apphost . '/item/' . $r['item_pag_web_id'] . '-' . $r['url_amigable']];
+    $data['nav_left'] = array_map(function($r) use ($varhost){
+        return ['titulo' => $r['titulo'], 'url' => $varhost . '/item/' . $r['item_pag_web_id'] . '-' . $r['url_amigable']];
     }, $left);
 
-    $data['nav_right'] = array_map(function($r) use ($apphost){
-        return ['titulo' => $r['titulo'], 'url' => $apphost . '/item/' . $r['item_pag_web_id'] . '-' . $r['url_amigable']];
+    $data['nav_right'] = array_map(function($r) use ($varhost){
+        return ['titulo' => $r['titulo'], 'url' => $varhost . '/item/' . $r['item_pag_web_id'] . '-' . $r['url_amigable']];
     }, $right);
 
     // Componentes parciales
@@ -189,17 +189,17 @@ Flight::route('GET /item/@slug', function ($slug) {
     $left  = array_slice($rows, 0, 3);
     $right = array_slice($rows, 3, 3);
 
-    $data['nav_left'] = array_map(function($r) use ($apphost){
+    $data['nav_left'] = array_map(function($r) use ($varhost){
         return [
             'titulo' => $r['titulo'],
-            'url' => $apphost . '/item/' . $r['item_pag_web_id'] . '-' . $r['url_amigable']
+            'url' => $varhost . '/item/' . $r['item_pag_web_id'] . '-' . $r['url_amigable']
         ];
     }, $left);
 
-    $data['nav_right'] = array_map(function($r) use ($apphost){
+    $data['nav_right'] = array_map(function($r) use ($varhost){
         return [
             'titulo' => $r['titulo'],
-            'url' => $apphost . '/item/' . $r['item_pag_web_id'] . '-' . $r['url_amigable']
+            'url' => $varhost . '/item/' . $r['item_pag_web_id'] . '-' . $r['url_amigable']
         ];
     }, $right);
 
@@ -248,12 +248,12 @@ Flight::route('GET /item/@slug', function ($slug) {
                 ORDER BY i.orden ASC, i.item_pag_web_id ASC
             ", $s['subcat_pag_web_id']);
 
-            $productos = array_map(function($it) use ($apphost) {
+            $productos = array_map(function($it) use ($varhost) {
                 return [
                     'item_pag_web_id' => $it['item_pag_web_id'],
                     'titulo' => $it['titulo'],
                     'img' => $it['img'] ?: 'https://barsi-img.b-cdn.net/t_mrg/ANd3ax.jpeg',
-                    'url' => $apphost . '/item/' . $it['item_pag_web_id'] . '-' . $it['url_amigable']
+                    'url' => $varhost . '/item/' . $it['item_pag_web_id'] . '-' . $it['url_amigable']
                 ];
             }, $items_raw);
 
@@ -321,7 +321,7 @@ Flight::route('GET /item/@slug', function ($slug) {
     $data['base'] = $base;
     $data['version'] = $version;
     $data['visitas'] = $mis_visitas;    
-    $data['url_inicio'] = $apphost;
+    $data['url_inicio'] = $varhost;
     $data['fontawesome_url'] = $varhost . '/public/bootstrap/font-awesome/css/font-awesome.css';
 
     $data['titulo'] = $item['titulo'];

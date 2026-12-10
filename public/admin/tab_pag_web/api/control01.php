@@ -29,7 +29,7 @@ Flight::route('GET /pagweb/inicio', function () {
     perso::apprise();
     perso::block_ui();
     perso::perso($version);
-    perso::global_env($apphost, $varhost);
+    perso::global_env($varhost, $varhost);
     perso::datatables();
     perso::summernote();
     $assets_head = ob_get_clean();
@@ -45,7 +45,7 @@ Flight::route('GET /pagweb/inicio', function () {
     $data = [
         'title'       => 'Administración Web - Items',
         'varhost'     => $varhost,
-        'apphost'     => $apphost,
+        'apphost'     => $varhost,
         'assets_head' => $assets_head,
         'menu_html'   => $menu_html,
         'footer_html' => $footer_html

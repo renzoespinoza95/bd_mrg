@@ -1,5 +1,5 @@
 const pagWebState = {
-  apphost: (typeof window.apphost !== 'undefined' ? window.apphost : ''),
+  apphost: (typeof window.varhost !== 'undefined' ? window.varhost : (typeof window.apphost !== 'undefined' ? window.apphost : '')),
   
   // Selección actual de columnas jerárquicas de la vista principal
   catSeleccionada: null,
